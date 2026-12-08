@@ -135,12 +135,35 @@ export interface ExperienceEducationContent {
   education: EducationItem[];
 }
 
+export interface ContactContent {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  availability: string;
+  emailLabel: string;
+  copyEmailLabel: string;
+  copiedEmailLabel: string;
+  copyEmailAriaLabel: string;
+  copiedAnnouncement: string;
+  sendEmailLabel: string;
+  sendEmailAriaLabel: string;
+  channelsHeading: string;
+  githubDescription: string;
+  githubAriaLabel: string;
+  linkedinDescription: string;
+  linkedinAriaLabel: string;
+  cvLabel: string;
+  cvDescription: string;
+  cvAriaLabel: string;
+}
+
 export interface LocaleContent {
   nav: NavbarContent;
   hero: HeroContent;
   projects: ProjectsContent;
   experienceEducation: ExperienceEducationContent;
   techStack: TechStackContent;
+  contact: ContactContent;
   footer: FooterContent;
 }
 
@@ -375,6 +398,28 @@ export const CONTENT: Record<Locale, LocaleContent> = {
         },
       ],
     },
+    contact: {
+      eyebrow: "04 / Contacto",
+      title: "Hablemos sobre oportunidades Full-Time",
+      subtitle:
+        "Disponible para sumarme a equipos de ingeniería en roles Full Stack Junior / Trainee (remoto o híbrido). Respuesta directa por email o LinkedIn.",
+      availability: "Disponible para roles Full-Time · Remoto / Híbrido",
+      emailLabel: "Correo directo",
+      copyEmailLabel: "Copiar email",
+      copiedEmailLabel: "Copiado",
+      copyEmailAriaLabel: "Copiar dirección de correo joakotakara@gmail.com",
+      copiedAnnouncement: "Correo electrónico copiado al portapapeles.",
+      sendEmailLabel: "Enviar correo",
+      sendEmailAriaLabel: "Abrir cliente de correo para escribir a joakotakara@gmail.com",
+      channelsHeading: "Enlaces profesionales",
+      githubDescription: "Repositorios públicos y actividad técnica",
+      githubAriaLabel: "Abrir perfil de GitHub de Joaquín Takara",
+      linkedinDescription: "Perfil profesional y contacto directo",
+      linkedinAriaLabel: "Abrir perfil de LinkedIn de Joaquín Takara",
+      cvLabel: "Currículum Vitae (PDF)",
+      cvDescription: "Versión ATS de 1 página lista para descargar",
+      cvAriaLabel: "Descargar currículum de Joaquín Takara en PDF",
+    },
   },
   en: {
     nav: {
@@ -593,6 +638,28 @@ export const CONTENT: Record<Locale, LocaleContent> = {
           ],
         },
       ],
+    },
+    contact: {
+      eyebrow: "04 / Contact",
+      title: "Let's talk about Full-Time roles",
+      subtitle:
+        "Available to join engineering teams in Full Stack Developer Junior / Trainee positions (remote or hybrid). Reach out directly via email or LinkedIn.",
+      availability: "Available for Full-Time Roles · Remote / Hybrid",
+      emailLabel: "Direct email",
+      copyEmailLabel: "Copy email",
+      copiedEmailLabel: "Copied",
+      copyEmailAriaLabel: "Copy email address joakotakara@gmail.com",
+      copiedAnnouncement: "Email address copied to clipboard.",
+      sendEmailLabel: "Send email",
+      sendEmailAriaLabel: "Open email client to message joakotakara@gmail.com",
+      channelsHeading: "Professional links",
+      githubDescription: "Public repositories and engineering work",
+      githubAriaLabel: "Open Joaquín Takara's GitHub profile",
+      linkedinDescription: "Professional profile and direct messaging",
+      linkedinAriaLabel: "Open Joaquín Takara's LinkedIn profile",
+      cvLabel: "Resume / CV (PDF)",
+      cvDescription: "1-page ATS-friendly version ready to download",
+      cvAriaLabel: "Download Joaquín Takara's resume in PDF format",
     },
   },
 };
