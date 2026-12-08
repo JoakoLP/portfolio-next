@@ -29,6 +29,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
   const { nav } = content;
+  const cv = SITE_INFO.cv[locale];
 
   const handleToggleTheme = React.useCallback(() => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
@@ -150,8 +151,8 @@ export function Navbar() {
 
             {/* CV download CTA (desktop & tablet) */}
             <a
-              href={SITE_INFO.cvPath}
-              download={SITE_INFO.cvFileName}
+              href={cv.path}
+              download={cv.fileName}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={nav.cvAriaLabel}
@@ -217,8 +218,8 @@ export function Navbar() {
 
                 <SheetFooter className="border-t border-border/80 pt-4">
                   <a
-                    href={SITE_INFO.cvPath}
-                    download={SITE_INFO.cvFileName}
+                    href={cv.path}
+                    download={cv.fileName}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={nav.cvAriaLabel}
