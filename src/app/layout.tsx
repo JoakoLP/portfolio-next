@@ -50,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body
         id="top"
-        className="flex min-h-full flex-col bg-background text-foreground selection:bg-foreground selection:text-background"
+        className="flex min-h-full flex-col overflow-x-clip bg-background text-foreground selection:bg-foreground selection:text-background"
       >
         <ThemeProvider
           attribute="class"

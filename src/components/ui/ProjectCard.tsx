@@ -17,7 +17,7 @@ function ProjectSchematicPreview({ projectId }: ProjectSchematicPreviewProps) {
     return (
       <div
         aria-hidden="true"
-        className="flex h-full w-full flex-col justify-between bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-4"
+        className="flex h-full w-full flex-col justify-between gap-2.5 bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-3 sm:p-4"
       >
         <div className="flex items-center justify-between font-mono text-[10px] text-muted-foreground">
           <span className="rounded border border-border/80 bg-background/90 px-2 py-0.5">
@@ -71,7 +71,7 @@ function ProjectSchematicPreview({ projectId }: ProjectSchematicPreviewProps) {
     return (
       <div
         aria-hidden="true"
-        className="flex h-full w-full flex-col justify-between bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:24px_24px] p-4"
+        className="flex h-full w-full flex-col justify-between gap-2.5 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:24px_24px] p-3 sm:p-4"
       >
         <div className="flex items-center justify-between font-mono text-[10px] text-muted-foreground">
           <span className="rounded border border-border/80 bg-background/90 px-2 py-0.5">
@@ -116,7 +116,7 @@ function ProjectSchematicPreview({ projectId }: ProjectSchematicPreviewProps) {
   return (
     <div
       aria-hidden="true"
-      className="flex h-full w-full flex-col justify-between bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-4"
+      className="flex h-full w-full flex-col justify-between gap-2.5 bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-3 sm:p-4"
     >
       <div className="flex items-center justify-between font-mono text-[10px] text-muted-foreground">
         <span className="rounded border border-border/80 bg-background/90 px-2 py-0.5">
@@ -192,7 +192,7 @@ export function ProjectCard({
       {/* Visual Preview */}
       <div
         className={cn(
-          "relative aspect-[16/9] w-full overflow-hidden border-b border-border/80 bg-muted/25",
+          "relative min-h-[196px] w-full overflow-hidden border-b border-border/80 bg-muted/25 sm:aspect-[16/9] sm:min-h-0",
           featured &&
             "lg:col-span-5 lg:aspect-auto lg:min-h-[260px] lg:border-r lg:border-b-0"
         )}

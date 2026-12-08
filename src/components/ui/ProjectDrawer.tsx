@@ -43,9 +43,9 @@ export function ProjectDrawer({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
-        className="flex w-full flex-col gap-0 p-0 sm:max-w-xl"
+        className="flex flex-col gap-0 p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-xl"
       >
-        <SheetHeader className="border-b border-border/80 px-6 py-5 pr-12">
+        <SheetHeader className="border-b border-border/80 px-4 py-4 pr-12 sm:px-6 sm:py-5">
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
             <span>{project.index}</span>
             <span aria-hidden="true" className="text-border">
@@ -73,7 +73,7 @@ export function ProjectDrawer({
         </SheetHeader>
 
         {/* Scrollable Case Study Content */}
-        <div className="flex-1 space-y-6 overflow-y-auto px-6 py-6">
+        <div className="flex-1 space-y-6 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6">
           {project.image && (
             <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-border/80 bg-muted/25">
               <Image
@@ -181,7 +181,7 @@ export function ProjectDrawer({
         </div>
 
         {/* Drawer Footer */}
-        <SheetFooter className="flex-row items-center justify-between border-t border-border/80 px-6 py-4">
+        <SheetFooter className="flex-row flex-wrap items-center justify-between gap-3 border-t border-border/80 px-4 py-3.5 sm:px-6 sm:py-4">
           {project.isPrivateCodebase ? (
             <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
               <Lock className="size-3.5" aria-hidden="true" />

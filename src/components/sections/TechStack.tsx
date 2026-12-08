@@ -67,7 +67,7 @@ export function TechStack() {
                       </h3>
                     </div>
                   </div>
-                  <p className="pl-9 text-xs leading-relaxed text-muted-foreground">
+                  <p className="text-xs leading-relaxed text-muted-foreground sm:pl-9">
                     {category.description}
                   </p>
                 </div>
@@ -75,13 +75,13 @@ export function TechStack() {
                 {/* Skills List */}
                 <ul
                   aria-label={category.name}
-                  className="flex flex-wrap gap-2 pl-9 md:col-span-7 md:pl-0"
+                  className="flex flex-wrap gap-2 sm:pl-9 md:col-span-7 md:pl-0"
                 >
                   {category.items.map((skill) => (
-                    <li key={skill}>
+                    <li key={skill} className="max-w-full">
                       <Badge
                         variant="outline"
-                        className="h-auto rounded-md border-border/80 bg-muted/35 px-2.5 py-1 font-mono text-xs font-normal text-foreground transition-colors hover:border-foreground/25 hover:bg-muted/70"
+                        className="h-auto max-w-full rounded-md border-border/80 bg-muted/35 px-2.5 py-1 font-mono text-xs font-normal whitespace-normal text-foreground transition-colors hover:border-foreground/25 hover:bg-muted/70"
                       >
                         {skill}
                       </Badge>
