@@ -43,13 +43,13 @@ export function ExperienceEducation() {
               </h3>
             </div>
 
-            <ol className="mt-6 ml-3.5 space-y-8 border-l border-border/80 pl-6">
+            <ol className="mt-6 ml-2.5 space-y-8 border-l border-border/80 pl-5 sm:ml-3.5 sm:pl-6">
               {experienceEducation.experience.map((item, index) => (
                 <li key={item.id} className="relative">
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "absolute top-1.5 -left-[29px] size-2.5 rounded-full border",
+                      "absolute top-1.5 -left-[25px] size-2.5 rounded-full border sm:-left-[29px]",
                       index === 0
                         ? "border-foreground bg-foreground"
                         : "border-border bg-background"
@@ -115,13 +115,13 @@ export function ExperienceEducation() {
               </h3>
             </div>
 
-            <ol className="mt-6 ml-3.5 space-y-8 border-l border-border/80 pl-6">
+            <ol className="mt-6 ml-2.5 space-y-8 border-l border-border/80 pl-5 sm:ml-3.5 sm:pl-6">
               {experienceEducation.education.map((item, index) => (
                 <li key={item.id} className="relative">
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "absolute top-1.5 -left-[29px] size-2.5 rounded-full border",
+                      "absolute top-1.5 -left-[25px] size-2.5 rounded-full border sm:-left-[29px]",
                       index === 0
                         ? "border-foreground bg-foreground"
                         : "border-border bg-background"

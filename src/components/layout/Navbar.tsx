@@ -49,12 +49,12 @@ export function Navbar() {
           <a
             href="#top"
             aria-label={nav.brandAriaLabel}
-            className="group inline-flex items-center gap-2.5 rounded-md py-1 text-sm font-medium tracking-tight text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="group inline-flex min-w-0 items-center gap-2 rounded-md py-1 text-sm font-medium tracking-tight text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-2.5"
           >
-            <span className="inline-flex size-6 items-center justify-center rounded-md border border-border bg-muted/60 font-mono text-[11px] font-semibold text-foreground transition-colors group-hover:border-foreground/30">
+            <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-md border border-border bg-muted/60 font-mono text-[11px] font-semibold text-foreground transition-colors group-hover:border-foreground/30">
               {SITE_INFO.monogram}
             </span>
-            <span>{SITE_INFO.name}</span>
+            <span className="truncate">{SITE_INFO.name}</span>
           </a>
 
           {/* Desktop Navigation */}
@@ -180,7 +180,10 @@ export function Navbar() {
                 }
               />
 
-              <SheetContent side="right" className="w-[280px] sm:max-w-[320px]">
+              <SheetContent
+                side="right"
+                className="data-[side=right]:w-[85vw] data-[side=right]:max-w-[320px]"
+              >
                 <SheetHeader className="border-b border-border/80 pb-4">
                   <SheetTitle className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
                     {nav.menuTitle}
@@ -199,7 +202,7 @@ export function Navbar() {
                       key={item.id}
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="flex min-h-11 items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <span>{item.label}</span>
                       <span

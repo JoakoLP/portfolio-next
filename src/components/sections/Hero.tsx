@@ -43,15 +43,15 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="w-full border-b border-border/80"
     >
-      <div className="mx-auto w-full max-w-5xl px-4 pt-16 pb-14 sm:px-6 sm:pt-24 sm:pb-20">
+      <div className="mx-auto w-full max-w-5xl px-4 pt-12 pb-12 sm:px-6 sm:pt-20 sm:pb-18 lg:pt-24 lg:pb-20">
         {/* Availability status */}
         <Badge
           variant="outline"
-          className="h-auto gap-2 rounded-full border-border bg-muted/40 px-3 py-1 font-mono text-xs font-normal text-muted-foreground"
+          className="h-auto max-w-full items-start gap-2 rounded-lg border-border bg-muted/40 px-3 py-1.5 font-mono text-xs font-normal leading-snug whitespace-normal text-muted-foreground sm:items-center sm:rounded-full sm:py-1"
         >
           <span
             aria-hidden="true"
-            className="size-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-500"
+            className="mt-1 size-1.5 shrink-0 rounded-full bg-emerald-600 sm:mt-0 dark:bg-emerald-500"
           />
           <span>{hero.availability}</span>
         </Badge>
@@ -59,93 +59,97 @@ export function Hero() {
         {/* Identity & Headline */}
         <h1
           id="hero-heading"
-          className="mt-6 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]"
+          className="mt-5 text-[2rem] leading-[1.12] font-semibold tracking-tight text-foreground sm:mt-6 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]"
         >
           {SITE_INFO.name}
         </h1>
 
-        <p className="mt-3 max-w-3xl text-lg font-medium tracking-tight text-foreground/85 sm:text-xl">
+        <p className="mt-3 max-w-3xl text-base font-medium tracking-tight text-foreground/85 sm:text-xl">
           {hero.headline}
         </p>
 
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:mt-5 sm:text-base">
           {hero.summary}
         </p>
 
         {/* Primary & Secondary CTAs + Direct Profile Links */}
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href="#projects"
-            className={cn(
-              buttonVariants({ variant: "default", size: "lg" }),
-              "gap-2 px-4"
-            )}
-          >
-            <span>{hero.primaryCta}</span>
-            <ArrowDownRight className="size-4" aria-hidden="true" />
-          </a>
-
-          <a
-            href={SITE_INFO.cvPath}
-            download={SITE_INFO.cvFileName}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={hero.secondaryCtaAriaLabel}
-            className={cn(
-              buttonVariants({ variant: "outline", size: "lg" }),
-              "gap-2 px-4"
-            )}
-          >
-            <Download className="size-4" aria-hidden="true" />
-            <span>{hero.secondaryCta}</span>
-          </a>
-
-          <a
-            href="#contact"
-            className={cn(
-              buttonVariants({ variant: "ghost", size: "lg" }),
-              "gap-2 px-3 text-muted-foreground hover:text-foreground"
-            )}
-          >
-            <Mail className="size-4" aria-hidden="true" />
-            <span>{hero.contactCta}</span>
-          </a>
-
-          <Separator
-            orientation="vertical"
-            className="mx-1 hidden h-5 self-center sm:block"
-          />
-
-          <div className="flex items-center gap-1">
+        <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
             <a
-              href={SITE_INFO.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={hero.githubAriaLabel}
+              href="#projects"
               className={cn(
-                buttonVariants({ variant: "ghost", size: "icon-lg" }),
-                "text-muted-foreground hover:text-foreground"
+                buttonVariants({ variant: "default", size: "lg" }),
+                "h-10 w-full justify-center gap-2 px-4 sm:h-9 sm:w-auto"
               )}
             >
-              <GitHubIcon className="size-4" />
+              <span>{hero.primaryCta}</span>
+              <ArrowDownRight className="size-4" aria-hidden="true" />
             </a>
+
             <a
-              href={SITE_INFO.linkedin}
+              href={SITE_INFO.cvPath}
+              download={SITE_INFO.cvFileName}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={hero.linkedinAriaLabel}
+              aria-label={hero.secondaryCtaAriaLabel}
               className={cn(
-                buttonVariants({ variant: "ghost", size: "icon-lg" }),
-                "text-muted-foreground hover:text-foreground"
+                buttonVariants({ variant: "outline", size: "lg" }),
+                "h-10 w-full justify-center gap-2 px-4 sm:h-9 sm:w-auto"
               )}
             >
-              <LinkedInIcon className="size-4" />
+              <Download className="size-4" aria-hidden="true" />
+              <span>{hero.secondaryCta}</span>
             </a>
+          </div>
+
+          <div className="flex items-center justify-between gap-2 sm:justify-start">
+            <a
+              href="#contact"
+              className={cn(
+                buttonVariants({ variant: "ghost", size: "lg" }),
+                "gap-2 px-3 text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <Mail className="size-4" aria-hidden="true" />
+              <span>{hero.contactCta}</span>
+            </a>
+
+            <Separator
+              orientation="vertical"
+              className="mx-1 hidden h-5 self-center sm:block"
+            />
+
+            <div className="flex items-center gap-1">
+              <a
+                href={SITE_INFO.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={hero.githubAriaLabel}
+                className={cn(
+                  buttonVariants({ variant: "ghost", size: "icon-lg" }),
+                  "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <GitHubIcon className="size-4" />
+              </a>
+              <a
+                href={SITE_INFO.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={hero.linkedinAriaLabel}
+                className={cn(
+                  buttonVariants({ variant: "ghost", size: "icon-lg" }),
+                  "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <LinkedInIcon className="size-4" />
+              </a>
+            </div>
           </div>
         </div>
 
         {/* Technical Metadata Strip */}
-        <dl className="mt-14 grid grid-cols-1 gap-6 border-t border-border/80 pt-8 sm:grid-cols-3">
+        <dl className="mt-10 grid grid-cols-1 gap-5 border-t border-border/80 pt-7 sm:mt-14 sm:grid-cols-3 sm:gap-6 sm:pt-8">
           {hero.highlights.map((item) => (
             <div key={item.label} className="flex flex-col gap-1.5">
               <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">

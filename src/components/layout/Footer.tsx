@@ -42,22 +42,22 @@ export function Footer() {
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-10 sm:px-6">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex flex-col gap-2">
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5">
               <span className="text-sm font-semibold tracking-tight text-foreground">
                 {SITE_INFO.name}
               </span>
               <span
                 aria-hidden="true"
-                className="text-xs text-muted-foreground/50"
+                className="hidden text-xs text-muted-foreground/50 sm:inline"
               >
                 ·
               </span>
               <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
                 <span
                   aria-hidden="true"
-                  className="size-1.5 rounded-full bg-emerald-600 dark:bg-emerald-500"
+                  className="size-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-500"
                 />
-                {footer.availability}
+                <span>{footer.availability}</span>
               </span>
             </div>
             <p className="max-w-lg text-sm text-muted-foreground">

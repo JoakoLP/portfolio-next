@@ -123,32 +123,32 @@ export function Contact() {
 
             <Badge
               variant="outline"
-              className="mt-5 h-auto gap-2 rounded-full border-border bg-muted/40 px-3 py-1 font-mono text-xs font-normal text-muted-foreground"
+              className="mt-5 h-auto max-w-full items-start gap-2 rounded-lg border-border bg-muted/40 px-3 py-1.5 font-mono text-xs font-normal leading-snug whitespace-normal text-muted-foreground sm:items-center sm:rounded-full sm:py-1"
             >
               <span
                 aria-hidden="true"
-                className="size-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-500"
+                className="mt-1 size-1.5 shrink-0 rounded-full bg-emerald-600 sm:mt-0 dark:bg-emerald-500"
               />
               <span>{contact.availability}</span>
             </Badge>
 
             {/* Quick Copy Email Card */}
-            <div className="mt-8 rounded-xl border border-border/80 bg-card p-5 sm:p-6">
+            <div className="mt-8 rounded-xl border border-border/80 bg-card p-4 sm:p-6">
               <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                 {contact.emailLabel}
               </p>
-              <p className="mt-2 break-all font-mono text-base font-medium text-foreground sm:text-lg">
+              <p className="mt-2 break-all font-mono text-sm font-medium text-foreground sm:text-lg">
                 {SITE_INFO.email}
               </p>
 
-              <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
                 <Button
                   type="button"
                   variant="default"
                   size="default"
                   onClick={handleCopyEmail}
                   aria-label={contact.copyEmailAriaLabel}
-                  className="gap-2 px-3.5"
+                  className="h-9 w-full justify-center gap-2 px-3.5 sm:h-8 sm:w-auto"
                 >
                   {copied ? (
                     <Check className="size-3.5" aria-hidden="true" />
@@ -165,7 +165,7 @@ export function Contact() {
                   aria-label={contact.sendEmailAriaLabel}
                   className={cn(
                     buttonVariants({ variant: "outline", size: "default" }),
-                    "gap-2 px-3.5"
+                    "h-9 w-full justify-center gap-2 px-3.5 sm:h-8 sm:w-auto"
                   )}
                 >
                   <Mail className="size-3.5" aria-hidden="true" />
@@ -193,18 +193,18 @@ export function Contact() {
                 aria-label={contact.linkedinAriaLabel}
                 className="group flex items-center justify-between gap-4 p-4 transition-colors hover:bg-muted/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:p-5"
               >
-                <div className="flex items-start gap-3">
+                <div className="flex min-w-0 items-start gap-3">
                   <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-border/80 bg-muted/40 text-foreground">
                     <LinkedInIcon className="size-4" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-foreground">
                       LinkedIn
                     </p>
                     <p className="mt-0.5 text-xs text-muted-foreground">
                       {contact.linkedinDescription}
                     </p>
-                    <p className="mt-1 font-mono text-[11px] text-muted-foreground/80">
+                    <p className="mt-1 truncate font-mono text-[11px] text-muted-foreground/80">
                       linkedin.com/in/joaquintakara
                     </p>
                   </div>
@@ -222,18 +222,18 @@ export function Contact() {
                 aria-label={contact.githubAriaLabel}
                 className="group flex items-center justify-between gap-4 p-4 transition-colors hover:bg-muted/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:p-5"
               >
-                <div className="flex items-start gap-3">
+                <div className="flex min-w-0 items-start gap-3">
                   <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-border/80 bg-muted/40 text-foreground">
                     <GitHubIcon className="size-4" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-foreground">
                       GitHub
                     </p>
                     <p className="mt-0.5 text-xs text-muted-foreground">
                       {contact.githubDescription}
                     </p>
-                    <p className="mt-1 font-mono text-[11px] text-muted-foreground/80">
+                    <p className="mt-1 truncate font-mono text-[11px] text-muted-foreground/80">
                       github.com/JoakoLP
                     </p>
                   </div>
@@ -252,18 +252,18 @@ export function Contact() {
                 aria-label={contact.cvAriaLabel}
                 className="group flex items-center justify-between gap-4 p-4 transition-colors hover:bg-muted/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:p-5"
               >
-                <div className="flex items-start gap-3">
+                <div className="flex min-w-0 items-start gap-3">
                   <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-border/80 bg-muted/40 text-foreground">
                     <Download className="size-4" aria-hidden="true" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-foreground">
                       {contact.cvLabel}
                     </p>
                     <p className="mt-0.5 text-xs text-muted-foreground">
                       {contact.cvDescription}
                     </p>
-                    <p className="mt-1 font-mono text-[11px] text-muted-foreground/80">
+                    <p className="mt-1 truncate font-mono text-[11px] text-muted-foreground/80">
                       {SITE_INFO.cvFileName}
                     </p>
                   </div>
