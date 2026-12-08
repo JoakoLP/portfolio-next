@@ -192,9 +192,12 @@ export function ProjectCard({
       {/* Visual Preview */}
       <div
         className={cn(
-          "relative min-h-[196px] w-full overflow-hidden border-b border-border/80 bg-muted/25 sm:aspect-[16/9] sm:min-h-0",
+          "relative w-full overflow-hidden border-b border-border/80 bg-muted/25",
+          project.image
+            ? "aspect-[16/9]"
+            : "min-h-[196px] sm:aspect-[16/9] sm:min-h-0",
           featured &&
-            "lg:col-span-5 lg:aspect-auto lg:min-h-[260px] lg:border-r lg:border-b-0"
+            "lg:col-span-6 lg:aspect-auto lg:min-h-[260px] lg:border-r lg:border-b-0"
         )}
       >
         {project.image ? (
@@ -204,10 +207,10 @@ export function ProjectCard({
             fill
             sizes={
               featured
-                ? "(max-width: 1024px) 100vw, 440px"
+                ? "(max-width: 1024px) 100vw, 488px"
                 : "(max-width: 768px) 100vw, 480px"
             }
-            className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+            className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
           />
         ) : (
           <ProjectSchematicPreview projectId={project.id} />
@@ -218,7 +221,7 @@ export function ProjectCard({
       <div
         className={cn(
           "flex flex-1 flex-col p-5 sm:p-6",
-          featured && "lg:col-span-7"
+          featured && "lg:col-span-6"
         )}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
