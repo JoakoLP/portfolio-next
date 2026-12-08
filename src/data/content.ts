@@ -46,8 +46,27 @@ export interface FooterContent {
   builtWith: string;
 }
 
+export interface HeroHighlight {
+  label: string;
+  value: string;
+}
+
+export interface HeroContent {
+  availability: string;
+  headline: string;
+  summary: string;
+  primaryCta: string;
+  secondaryCta: string;
+  secondaryCtaAriaLabel: string;
+  contactCta: string;
+  githubAriaLabel: string;
+  linkedinAriaLabel: string;
+  highlights: HeroHighlight[];
+}
+
 export interface LocaleContent {
   nav: NavbarContent;
+  hero: HeroContent;
   footer: FooterContent;
 }
 
@@ -97,6 +116,33 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       emailAriaLabel: "Enviar correo a joakotakara@gmail.com",
       builtWith: "Next.js · TypeScript · Tailwind CSS",
     },
+    hero: {
+      availability: "Disponible para roles Full-Time · Remoto / Híbrido",
+      headline:
+        "Full Stack Developer · Estudiante Avanzado de Ingeniería en Sistemas de Información (UTN)",
+      summary:
+        "Construyo aplicaciones web con foco en arquitectura clara, tipado estricto y rendimiento. Combino desarrollo Full Stack moderno (Next.js, React, TypeScript, PostgreSQL) con una base sólida en ingeniería de software y modelado de sistemas.",
+      primaryCta: "Ver proyectos",
+      secondaryCta: "Descargar CV",
+      secondaryCtaAriaLabel: "Descargar currículum de Joaquín Takara en PDF",
+      contactCta: "Contacto",
+      githubAriaLabel: "Abrir perfil de GitHub de Joaquín Takara",
+      linkedinAriaLabel: "Abrir perfil de LinkedIn de Joaquín Takara",
+      highlights: [
+        {
+          label: "Perfil",
+          value: "Full Stack Developer · Junior / Trainee",
+        },
+        {
+          label: "Formación",
+          value: "Ing. en Sistemas (UTN) · 3er año finalizado",
+        },
+        {
+          label: "Stack Principal",
+          value: "TypeScript · Next.js · React · PostgreSQL",
+        },
+      ],
+    },
   },
   en: {
     nav: {
@@ -130,6 +176,33 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       linkedinAriaLabel: "Open Joaquín Takara's LinkedIn profile",
       emailAriaLabel: "Send email to joakotakara@gmail.com",
       builtWith: "Next.js · TypeScript · Tailwind CSS",
+    },
+    hero: {
+      availability: "Available for Full-Time Roles · Remote / Hybrid",
+      headline:
+        "Full Stack Developer · Senior Information Systems Engineering Student (UTN)",
+      summary:
+        "I build web applications focused on clear architecture, strict type safety, and performance. Combining modern Full Stack development (Next.js, React, TypeScript, PostgreSQL) with a strong foundation in software engineering and systems modeling.",
+      primaryCta: "View projects",
+      secondaryCta: "Download Resume",
+      secondaryCtaAriaLabel: "Download Joaquín Takara's resume in PDF format",
+      contactCta: "Contact",
+      githubAriaLabel: "Open Joaquín Takara's GitHub profile",
+      linkedinAriaLabel: "Open Joaquín Takara's LinkedIn profile",
+      highlights: [
+        {
+          label: "Role",
+          value: "Full Stack Developer · Junior / Trainee",
+        },
+        {
+          label: "Education",
+          value: "Systems Engineering (UTN) · 3rd year completed",
+        },
+        {
+          label: "Core Stack",
+          value: "TypeScript · Next.js · React · PostgreSQL",
+        },
+      ],
     },
   },
 };
