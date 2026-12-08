@@ -65,6 +65,10 @@ export const PROJECTS: Record<Locale, Project[]> = {
       liveUrl: "https://matchlibrary.com/",
       liveLinkKind: "live",
       isPrivateCodebase: true,
+      image: {
+        src: "/projects/matchlibrary.webp",
+        alt: "Captura de pantalla de MatchLibrary mostrando la portada de autenticación con Steam",
+      },
     },
     {
       id: "sigri",
@@ -89,6 +93,10 @@ export const PROJECTS: Record<Locale, Project[]> = {
       ],
       liveUrl: "https://dsi-grupo-01-sigri.vercel.app/",
       liveLinkKind: "prototype",
+      image: {
+        src: "/projects/sigri.webp",
+        alt: "Captura de pantalla del prototipo SIGRI mostrando el mapa georreferenciado GIS con zonas de riesgo y sensores",
+      },
     },
     {
       id: "lactar",
@@ -116,6 +124,10 @@ export const PROJECTS: Record<Locale, Project[]> = {
         "Se eligió Supabase sobre PostgreSQL para combinar el rigor de un modelo relacional normalizado con velocidad de iteración durante el desarrollo del prototipo.",
         "Se aplicó tipado estricto de entidades entre el esquema de base de datos y los formularios de interfaz para reducir errores en tiempo de desarrollo.",
       ],
+      image: {
+        src: "/projects/lactar.webp",
+        alt: "Captura de pantalla del Sistema LACTAR mostrando el módulo de Producción y Tinas junto a la tabla de lotes registrados y trazabilidad",
+      },
     },
   ],
   en: [
@@ -151,6 +163,10 @@ export const PROJECTS: Record<Locale, Project[]> = {
       liveUrl: "https://matchlibrary.com/",
       liveLinkKind: "live",
       isPrivateCodebase: true,
+      image: {
+        src: "/projects/matchlibrary.webp",
+        alt: "MatchLibrary screenshot showing the Steam authentication landing screen",
+      },
     },
     {
       id: "sigri",
@@ -175,6 +191,10 @@ export const PROJECTS: Record<Locale, Project[]> = {
       ],
       liveUrl: "https://dsi-grupo-01-sigri.vercel.app/",
       liveLinkKind: "prototype",
+      image: {
+        src: "/projects/sigri.webp",
+        alt: "SIGRI live prototype screenshot displaying the georeferenced GIS map with flood risk zones and sensors",
+      },
     },
     {
       id: "lactar",
@@ -202,6 +222,10 @@ export const PROJECTS: Record<Locale, Project[]> = {
         "Selected Supabase on PostgreSQL to combine relational data rigor with fast iteration during functional prototype validation.",
         "Enforced strict TypeScript contracts between database entities and UI forms to catch schema mismatches at compile time.",
       ],
+      image: {
+        src: "/projects/lactar.webp",
+        alt: "LACTAR management system screenshot showing the production registration module and batch traceability table",
+      },
     },
   ],
 };
