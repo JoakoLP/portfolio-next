@@ -1,0 +1,135 @@
+export type Locale = "es" | "en";
+
+export interface NavItem {
+  id: "projects" | "experience" | "stack" | "contact";
+  href: string;
+  label: string;
+}
+
+export interface SiteInfo {
+  name: string;
+  monogram: string;
+  domain: string;
+  url: string;
+  email: string;
+  github: string;
+  linkedin: string;
+  cvPath: string;
+  cvFileName: string;
+}
+
+export interface NavbarContent {
+  skipToContent: string;
+  brandAriaLabel: string;
+  navAriaLabel: string;
+  items: NavItem[];
+  cvLabel: string;
+  cvDownloadLabel: string;
+  cvAriaLabel: string;
+  languageToggleLabel: string;
+  languageToggleTooltip: string;
+  languageToggleAriaLabel: string;
+  themeToggleTooltip: string;
+  themeToggleAriaLabel: string;
+  menuOpenAriaLabel: string;
+  menuTitle: string;
+  menuDescription: string;
+}
+
+export interface FooterContent {
+  headline: string;
+  availability: string;
+  backToTop: string;
+  githubAriaLabel: string;
+  linkedinAriaLabel: string;
+  emailAriaLabel: string;
+  builtWith: string;
+}
+
+export interface LocaleContent {
+  nav: NavbarContent;
+  footer: FooterContent;
+}
+
+export const SITE_INFO: SiteInfo = {
+  name: "Joaquín Takara",
+  monogram: "JT",
+  domain: "joaquintakara.com",
+  url: "https://joaquintakara.com",
+  email: "joakotakara@gmail.com",
+  github: "https://github.com/JoakoLP",
+  linkedin: "https://linkedin.com/in/joaquintakara",
+  cvPath: "/cv/Joaquin_Takara_CV.pdf",
+  cvFileName: "Joaquin_Takara_CV.pdf",
+};
+
+export const CONTENT: Record<Locale, LocaleContent> = {
+  es: {
+    nav: {
+      skipToContent: "Saltar al contenido principal",
+      brandAriaLabel: "Joaquín Takara — Ir al inicio",
+      navAriaLabel: "Navegación principal",
+      items: [
+        { id: "projects", href: "#projects", label: "Proyectos" },
+        { id: "experience", href: "#experience", label: "Trayectoria" },
+        { id: "stack", href: "#stack", label: "Stack" },
+        { id: "contact", href: "#contact", label: "Contacto" },
+      ],
+      cvLabel: "CV",
+      cvDownloadLabel: "Descargar CV (PDF)",
+      cvAriaLabel: "Descargar currículum de Joaquín Takara en PDF",
+      languageToggleLabel: "EN",
+      languageToggleTooltip: "Cambiar a inglés",
+      languageToggleAriaLabel: "Cambiar idioma a inglés",
+      themeToggleTooltip: "Cambiar tema",
+      themeToggleAriaLabel: "Cambiar entre modo claro y oscuro",
+      menuOpenAriaLabel: "Abrir menú de navegación",
+      menuTitle: "Navegación",
+      menuDescription: "Secciones del portfolio y acciones rápidas.",
+    },
+    footer: {
+      headline:
+        "Full Stack Developer · Estudiante Avanzado de Ingeniería en Sistemas de Información (UTN)",
+      availability: "Disponible para roles Full-Time · Remoto / Híbrido",
+      backToTop: "Arriba",
+      githubAriaLabel: "Abrir perfil de GitHub de Joaquín Takara",
+      linkedinAriaLabel: "Abrir perfil de LinkedIn de Joaquín Takara",
+      emailAriaLabel: "Enviar correo a joakotakara@gmail.com",
+      builtWith: "Next.js · TypeScript · Tailwind CSS",
+    },
+  },
+  en: {
+    nav: {
+      skipToContent: "Skip to main content",
+      brandAriaLabel: "Joaquín Takara — Go to top",
+      navAriaLabel: "Primary navigation",
+      items: [
+        { id: "projects", href: "#projects", label: "Projects" },
+        { id: "experience", href: "#experience", label: "Experience" },
+        { id: "stack", href: "#stack", label: "Stack" },
+        { id: "contact", href: "#contact", label: "Contact" },
+      ],
+      cvLabel: "CV",
+      cvDownloadLabel: "Download Resume (PDF)",
+      cvAriaLabel: "Download Joaquín Takara's resume in PDF format",
+      languageToggleLabel: "ES",
+      languageToggleTooltip: "Switch to Spanish",
+      languageToggleAriaLabel: "Switch language to Spanish",
+      themeToggleTooltip: "Toggle theme",
+      themeToggleAriaLabel: "Switch between light and dark mode",
+      menuOpenAriaLabel: "Open navigation menu",
+      menuTitle: "Navigation",
+      menuDescription: "Portfolio sections and quick actions.",
+    },
+    footer: {
+      headline:
+        "Full Stack Developer · Senior Information Systems Engineering Student (UTN)",
+      availability: "Available for Full-Time Roles · Remote / Hybrid",
+      backToTop: "Top",
+      githubAriaLabel: "Open Joaquín Takara's GitHub profile",
+      linkedinAriaLabel: "Open Joaquín Takara's LinkedIn profile",
+      emailAriaLabel: "Send email to joakotakara@gmail.com",
+      builtWith: "Next.js · TypeScript · Tailwind CSS",
+    },
+  },
+};
