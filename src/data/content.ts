@@ -106,10 +106,40 @@ export interface TechStackContent {
   categories: TechStackCategory[];
 }
 
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  organization: string;
+  period: string;
+  summary: string;
+  highlights: string[];
+  tags: string[];
+}
+
+export interface EducationItem {
+  id: string;
+  institution: string;
+  program: string;
+  period: string;
+  status?: string;
+  details: string;
+}
+
+export interface ExperienceEducationContent {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  experienceHeading: string;
+  educationHeading: string;
+  experience: ExperienceItem[];
+  education: EducationItem[];
+}
+
 export interface LocaleContent {
   nav: NavbarContent;
   hero: HeroContent;
   projects: ProjectsContent;
+  experienceEducation: ExperienceEducationContent;
   techStack: TechStackContent;
   footer: FooterContent;
 }
@@ -206,6 +236,62 @@ export const CONTENT: Record<Locale, LocaleContent> = {
         stackHeading: "Stack tecnológico",
         openExternalAriaPrefix: "Abrir enlace externo de",
       },
+    },
+    experienceEducation: {
+      eyebrow: "02 / Trayectoria",
+      title: "Experiencia laboral y formación académica",
+      subtitle:
+        "Recorrido profesional en desarrollo web y soporte técnico, respaldado por formación universitaria en Ingeniería en Sistemas de Información.",
+      experienceHeading: "Experiencia Laboral",
+      educationHeading: "Formación Académica",
+      experience: [
+        {
+          id: "startup-freelance",
+          role: "Full Stack Developer",
+          organization: "Startup (Contrato Freelance)",
+          period: "2026 (1 mes)",
+          summary:
+            "Desarrollo integral, maquetación y puesta en producción de la plataforma web completa como único desarrollador a cargo.",
+          highlights: [
+            "Implementación end-to-end con React, Next.js y Tailwind CSS orientada a rendimiento y mantenibilidad.",
+            "Integración de APIs, arquitectura de componentes y optimización de SEO técnico para producción.",
+          ],
+          tags: ["React", "Next.js", "Tailwind CSS", "APIs", "SEO Técnico"],
+        },
+        {
+          id: "pc-technician-freelance",
+          role: "Técnico de Armado, Reparación y Mantenimiento de Computadoras",
+          organization: "Freelance",
+          period: "2019 – Presente",
+          summary:
+            "Diagnóstico integral de hardware y software, ensamblado a medida, mantenimiento preventivo y soporte técnico continuo.",
+          highlights: [
+            "Resolución de incidentes de hardware, sistema operativo y redes en entornos Windows y Linux.",
+            "Asesoramiento técnico en selección de componentes, optimización de equipos y recuperación de sistemas.",
+          ],
+          tags: ["Hardware", "Windows", "Linux", "Diagnóstico"],
+        },
+      ],
+      education: [
+        {
+          id: "utn-isi",
+          institution: "Universidad Tecnológica Nacional (UTN)",
+          program: "Ingeniería en Sistemas de Información",
+          period: "2024 – En curso",
+          status: "3er año finalizado",
+          details:
+            "3er año finalizado (inicio de 4to año en 2027). Formación en algoritmos, estructuras de datos, paradigmas de programación, bases de datos, arquitectura de sistemas e ingeniería de software.",
+        },
+        {
+          id: "academia-numen",
+          institution: "Academia Numen",
+          program: "Diplomatura en Desarrollo Web Full Stack",
+          period: "2022 – 2023",
+          status: "Finalizado",
+          details:
+            "Formación intensiva en desarrollo web Full Stack con JavaScript, React, Node.js, bases de datos y buenas prácticas de construcción de aplicaciones web.",
+        },
+      ],
     },
     techStack: {
       eyebrow: "03 / Stack Técnico",
@@ -369,6 +455,62 @@ export const CONTENT: Record<Locale, LocaleContent> = {
         stackHeading: "Tech stack",
         openExternalAriaPrefix: "Open external link for",
       },
+    },
+    experienceEducation: {
+      eyebrow: "02 / Experience & Education",
+      title: "Work experience & academic background",
+      subtitle:
+        "Hands-on experience shipping web software and technical support, grounded in formal university training in Information Systems Engineering.",
+      experienceHeading: "Work Experience",
+      educationHeading: "Education",
+      experience: [
+        {
+          id: "startup-freelance",
+          role: "Full Stack Developer",
+          organization: "Startup (Freelance Contract)",
+          period: "2026 (1 month)",
+          summary:
+            "End-to-end development, layout implementation, and production launch of the full web platform as the sole developer responsible.",
+          highlights: [
+            "Built the production application with React, Next.js, and Tailwind CSS with focus on performance and maintainability.",
+            "Handled API integrations, reusable component architecture, and technical SEO setup prior to launch.",
+          ],
+          tags: ["React", "Next.js", "Tailwind CSS", "APIs", "Technical SEO"],
+        },
+        {
+          id: "pc-technician-freelance",
+          role: "PC Assembly, Repair & Maintenance Technician",
+          organization: "Freelance",
+          period: "2019 – Present",
+          summary:
+            "Comprehensive hardware and software diagnostics, custom system builds, preventive maintenance, and ongoing technical support.",
+          highlights: [
+            "Troubleshooting hardware, operating system, and system stability issues across Windows and Linux environments.",
+            "Hardware component specification, workstation optimization, and system recovery for clients.",
+          ],
+          tags: ["Hardware", "Windows", "Linux", "Diagnostics"],
+        },
+      ],
+      education: [
+        {
+          id: "utn-isi",
+          institution: "Universidad Tecnológica Nacional (UTN)",
+          program: "Information Systems Engineering",
+          period: "2024 – Present",
+          status: "3rd year completed",
+          details:
+            "3rd year completed (starting 4th year in 2027). Coursework covering algorithms, data structures, software engineering, databases, systems design, and UML modeling.",
+        },
+        {
+          id: "academia-numen",
+          institution: "Academia Numen",
+          program: "Full Stack Web Development Diploma",
+          period: "2022 – 2023",
+          status: "Completed",
+          details:
+            "Comprehensive training in Full Stack web development covering JavaScript, React, Node.js, relational/NoSQL databases, and REST API fundamentals.",
+        },
+      ],
     },
     techStack: {
       eyebrow: "03 / Tech Stack",

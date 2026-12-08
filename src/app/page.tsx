@@ -1,3 +1,4 @@
+import { ExperienceEducation } from "@/components/sections/ExperienceEducation";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { TechStack } from "@/components/sections/TechStack";
@@ -7,6 +8,7 @@ export default function HomePage() {
     <>
       <Hero />
       <Projects />
+      <ExperienceEducation />
       <TechStack />
     </>
   );
