@@ -6,6 +6,11 @@ export interface NavItem {
   label: string;
 }
 
+export interface CvAsset {
+  path: string;
+  fileName: string;
+}
+
 export interface SiteInfo {
   name: string;
   monogram: string;
@@ -14,8 +19,7 @@ export interface SiteInfo {
   email: string;
   github: string;
   linkedin: string;
-  cvPath: string;
-  cvFileName: string;
+  cv: Record<Locale, CvAsset>;
 }
 
 export interface NavbarContent {
@@ -175,8 +179,16 @@ export const SITE_INFO: SiteInfo = {
   email: "joakotakara@gmail.com",
   github: "https://github.com/JoakoLP",
   linkedin: "https://linkedin.com/in/joaquintakara",
-  cvPath: "/cv/Joaquin_Takara_CV.pdf",
-  cvFileName: "Joaquin_Takara_CV.pdf",
+  cv: {
+    es: {
+      path: "/cv/Joaquin_Takara_CV_ES.pdf",
+      fileName: "Joaquin_Takara_CV_ES.pdf",
+    },
+    en: {
+      path: "/cv/Joaquin_Takara_CV_EN.pdf",
+      fileName: "Joaquin_Takara_CV_EN.pdf",
+    },
+  },
 };
 
 export const CONTENT: Record<Locale, LocaleContent> = {

@@ -69,8 +69,9 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
 }
 
 export function Contact() {
-  const { content } = useLanguage();
+  const { locale, content } = useLanguage();
   const { contact } = content;
+  const cv = SITE_INFO.cv[locale];
   const [copied, setCopied] = React.useState(false);
   const timeoutRef = React.useRef<number | null>(null);
 
@@ -245,8 +246,8 @@ export function Contact() {
               </a>
 
               <a
-                href={SITE_INFO.cvPath}
-                download={SITE_INFO.cvFileName}
+                href={cv.path}
+                download={cv.fileName}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={contact.cvAriaLabel}
@@ -264,7 +265,7 @@ export function Contact() {
                       {contact.cvDescription}
                     </p>
                     <p className="mt-1 truncate font-mono text-[11px] text-muted-foreground/80">
-                      {SITE_INFO.cvFileName}
+                      {cv.fileName}
                     </p>
                   </div>
                 </div>

@@ -35,8 +35,9 @@ function LinkedInIcon({ className }: { className?: string }) {
 }
 
 export function Hero() {
-  const { content } = useLanguage();
+  const { locale, content } = useLanguage();
   const { hero } = content;
+  const cv = SITE_INFO.cv[locale];
 
   return (
     <section
@@ -87,8 +88,8 @@ export function Hero() {
             </a>
 
             <a
-              href={SITE_INFO.cvPath}
-              download={SITE_INFO.cvFileName}
+              href={cv.path}
+              download={cv.fileName}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={hero.secondaryCtaAriaLabel}
