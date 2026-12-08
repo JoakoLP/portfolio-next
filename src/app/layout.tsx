@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
+import { LanguageProvider } from "@/components/layout/LanguageProvider";
+import { Navbar } from "@/components/layout/Navbar";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { SITE_INFO } from "@/data/content";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,19 +19,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://joaquintakara.com"),
+  metadataBase: new URL(SITE_INFO.url),
   title: {
-    default: "Joaquín Takara — Full Stack Developer",
-    template: "%s | Joaquín Takara",
+    default: `${SITE_INFO.name} — Full Stack Developer`,
+    template: `%s | ${SITE_INFO.name}`,
   },
   description:
     "Full Stack Developer y Estudiante Avanzado de Ingeniería en Sistemas de Información (UTN). Disponible para roles Full-Time.",
   openGraph: {
-    title: "Joaquín Takara — Full Stack Developer",
+    title: `${SITE_INFO.name} — Full Stack Developer`,
     description:
       "Full Stack Developer · Estudiante Avanzado de Ingeniería en Sistemas de Información (UTN).",
-    url: "https://joaquintakara.com",
-    siteName: "Joaquín Takara",
+    url: SITE_INFO.url,
+    siteName: SITE_INFO.name,
     type: "website",
     locale: "es_AR",
   },
@@ -44,14 +48,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-foreground selection:text-background">
+      <body
+        id="top"
+        className="flex min-h-full flex-col bg-background text-foreground selection:bg-foreground selection:text-background"
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          <TooltipProvider>{children}</TooltipProvider>
+          <LanguageProvider>
+            <TooltipProvider>
+              <Navbar />
+              <main id="main-content" className="flex flex-1 flex-col">
+                {children}
+              </main>
+              <Footer />
+            </TooltipProvider>
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

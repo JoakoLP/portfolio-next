@@ -1,6 +1,6 @@
 export default function HomePage() {
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-6 py-24">
+    <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-4 py-24 sm:px-6">
       <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
         joaquintakara.com
       </p>
@@ -11,6 +11,6 @@ export default function HomePage() {
         Full Stack Developer · Estudiante Avanzado de Ingeniería en Sistemas de
         Información (UTN)
       </p>
-    </main>
+    </div>
   );
 }
