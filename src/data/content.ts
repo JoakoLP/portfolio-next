@@ -64,9 +64,30 @@ export interface HeroContent {
   highlights: HeroHighlight[];
 }
 
+export interface ProjectsContent {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  detailsAction: string;
+  liveSiteLabel: string;
+  livePrototypeLabel: string;
+  privateCodebaseLabel: string;
+  academicPrototypeLabel: string;
+  drawer: {
+    contextLabel: string;
+    roleLabel: string;
+    overviewHeading: string;
+    architectureHeading: string;
+    decisionsHeading: string;
+    stackHeading: string;
+    openExternalAriaPrefix: string;
+  };
+}
+
 export interface LocaleContent {
   nav: NavbarContent;
   hero: HeroContent;
+  projects: ProjectsContent;
   footer: FooterContent;
 }
 
@@ -143,6 +164,26 @@ export const CONTENT: Record<Locale, LocaleContent> = {
         },
       ],
     },
+    projects: {
+      eyebrow: "01 / Proyectos Destacados",
+      title: "Casos de estudio y trabajo técnico",
+      subtitle:
+        "Selección de proyectos con foco en arquitectura frontend, modelado de datos y decisiones técnicas verificables.",
+      detailsAction: "Ver arquitectura",
+      liveSiteLabel: "Sitio en vivo",
+      livePrototypeLabel: "Prototipo en vivo",
+      privateCodebaseLabel: "Código privado",
+      academicPrototypeLabel: "Prototipo académico",
+      drawer: {
+        contextLabel: "Contexto",
+        roleLabel: "Rol",
+        overviewHeading: "Enfoque técnico",
+        architectureHeading: "Arquitectura implementada",
+        decisionsHeading: "Decisiones clave",
+        stackHeading: "Stack tecnológico",
+        openExternalAriaPrefix: "Abrir enlace externo de",
+      },
+    },
   },
   en: {
     nav: {
@@ -203,6 +244,26 @@ export const CONTENT: Record<Locale, LocaleContent> = {
           value: "TypeScript · Next.js · React · PostgreSQL",
         },
       ],
+    },
+    projects: {
+      eyebrow: "01 / Featured Projects",
+      title: "Case studies & technical work",
+      subtitle:
+        "Selected projects focused on frontend architecture, data modeling, and deliberate engineering decisions.",
+      detailsAction: "View architecture",
+      liveSiteLabel: "Live Site",
+      livePrototypeLabel: "Live Prototype",
+      privateCodebaseLabel: "Private codebase",
+      academicPrototypeLabel: "Academic prototype",
+      drawer: {
+        contextLabel: "Context",
+        roleLabel: "Role",
+        overviewHeading: "Technical overview",
+        architectureHeading: "Implemented architecture",
+        decisionsHeading: "Key engineering decisions",
+        stackHeading: "Tech stack",
+        openExternalAriaPrefix: "Open external link for",
+      },
     },
   },
 };
