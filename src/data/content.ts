@@ -84,10 +84,33 @@ export interface ProjectsContent {
   };
 }
 
+export type TechStackCategoryId =
+  | "languages"
+  | "frontend"
+  | "backend"
+  | "engineering"
+  | "tools";
+
+export interface TechStackCategory {
+  id: TechStackCategoryId;
+  index: string;
+  name: string;
+  description: string;
+  items: string[];
+}
+
+export interface TechStackContent {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  categories: TechStackCategory[];
+}
+
 export interface LocaleContent {
   nav: NavbarContent;
   hero: HeroContent;
   projects: ProjectsContent;
+  techStack: TechStackContent;
   footer: FooterContent;
 }
 
@@ -184,6 +207,88 @@ export const CONTENT: Record<Locale, LocaleContent> = {
         openExternalAriaPrefix: "Abrir enlace externo de",
       },
     },
+    techStack: {
+      eyebrow: "03 / Stack Técnico",
+      title: "Tecnologías, fundamentos y herramientas",
+      subtitle:
+        "Conjunto técnico organizado por capa y disciplina, desde desarrollo Full Stack hasta modelado de sistemas e infraestructura de trabajo.",
+      categories: [
+        {
+          id: "languages",
+          index: "01",
+          name: "Lenguajes",
+          description:
+            "Base de programación tipada, desarrollo web estándar, scripting y consultas relacionales.",
+          items: [
+            "JavaScript (ES6+)",
+            "TypeScript",
+            "Python",
+            "SQL",
+            "C",
+            "HTML5",
+            "CSS3",
+          ],
+        },
+        {
+          id: "frontend",
+          index: "02",
+          name: "Frontend & Frameworks",
+          description:
+            "Construcción de interfaces accesibles, arquitectura de componentes y diseño responsive.",
+          items: [
+            "React.js",
+            "Next.js",
+            "Tailwind CSS",
+            "Responsive Design",
+          ],
+        },
+        {
+          id: "backend",
+          index: "03",
+          name: "Backend & Bases de Datos",
+          description:
+            "Diseño de APIs REST, persistencia relacional y documental, e integración con BaaS.",
+          items: [
+            "Node.js",
+            "Express.js",
+            "PostgreSQL",
+            "Supabase",
+            "MySQL",
+            "MongoDB",
+            "APIs REST / RESTful",
+          ],
+        },
+        {
+          id: "engineering",
+          index: "04",
+          name: "Ingeniería & Metodologías",
+          description:
+            "Análisis, diseño orientado a objetos, modelado de datos y trabajo iterativo en equipo.",
+          items: [
+            "POO",
+            "Patrones de Diseño",
+            "Modelado de Datos",
+            "UML",
+            "Metodologías Ágiles (Scrum)",
+          ],
+        },
+        {
+          id: "tools",
+          index: "05",
+          name: "Herramientas & Entornos",
+          description:
+            "Control de versiones, contenedores, entornos UNIX y despliegue continuo.",
+          items: [
+            "Git",
+            "GitHub",
+            "Docker",
+            "Linux/Bash",
+            "Vercel",
+            "VS Code",
+          ],
+        },
+      ],
+    },
   },
   en: {
     nav: {
@@ -264,6 +369,88 @@ export const CONTENT: Record<Locale, LocaleContent> = {
         stackHeading: "Tech stack",
         openExternalAriaPrefix: "Open external link for",
       },
+    },
+    techStack: {
+      eyebrow: "03 / Tech Stack",
+      title: "Technologies, fundamentals & tooling",
+      subtitle:
+        "Technical capabilities organized by layer and engineering discipline, from Full Stack web development to systems modeling and deployment workflows.",
+      categories: [
+        {
+          id: "languages",
+          index: "01",
+          name: "Languages",
+          description:
+            "Strongly typed web development, systems fundamentals, scripting, and relational querying.",
+          items: [
+            "JavaScript (ES6+)",
+            "TypeScript",
+            "Python",
+            "SQL",
+            "C",
+            "HTML5",
+            "CSS3",
+          ],
+        },
+        {
+          id: "frontend",
+          index: "02",
+          name: "Frontend & Frameworks",
+          description:
+            "Accessible interfaces, composable component architectures, and responsive design.",
+          items: [
+            "React.js",
+            "Next.js",
+            "Tailwind CSS",
+            "Responsive Design",
+          ],
+        },
+        {
+          id: "backend",
+          index: "03",
+          name: "Backend & Databases",
+          description:
+            "REST API design, relational and document persistence, and BaaS integrations.",
+          items: [
+            "Node.js",
+            "Express.js",
+            "PostgreSQL",
+            "Supabase",
+            "MySQL",
+            "MongoDB",
+            "REST / RESTful APIs",
+          ],
+        },
+        {
+          id: "engineering",
+          index: "04",
+          name: "Engineering & Methodologies",
+          description:
+            "Object-oriented design, data modeling, formal system specification, and agile delivery.",
+          items: [
+            "OOP",
+            "Design Patterns",
+            "Data Modeling",
+            "UML",
+            "Agile Methodologies (Scrum)",
+          ],
+        },
+        {
+          id: "tools",
+          index: "05",
+          name: "Tools & Environments",
+          description:
+            "Version control, containerization, Linux shell workflows, and continuous deployment.",
+          items: [
+            "Git",
+            "GitHub",
+            "Docker",
+            "Linux/Bash",
+            "Vercel",
+            "VS Code",
+          ],
+        },
+      ],
     },
   },
 };
