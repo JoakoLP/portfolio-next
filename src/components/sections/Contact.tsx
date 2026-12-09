@@ -103,7 +103,7 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="w-full scroll-mt-14"
+      className="w-full scroll-mt-14 bg-background"
     >
       <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
