@@ -179,7 +179,7 @@ export const PROJECTS: Record<Locale, Project[]> = {
         "Se desacopló la capa de visualización cartográfica de la lógica de presentación de alertas para facilitar el mantenimiento y la incorporación de nuevas fuentes de datos.",
         "Se priorizó la claridad visual y la jerarquía de información en el dashboard para acelerar la lectura operativa durante situaciones de contingencia.",
       ],
-      liveUrl: "https://dsi-grupo-01-sigri.vercel.app/",
+      liveUrl: "https://sigri.joaquintakara.com/",
       liveLinkKind: "prototype",
       image: {
         src: "/projects/sigri.webp",
@@ -360,7 +360,7 @@ export const PROJECTS: Record<Locale, Project[]> = {
         "Separated map rendering primitives from alert presentation logic to simplify maintenance and support future data layers.",
         "Prioritized information hierarchy and visual clarity so operators can interpret risk indicators rapidly under pressure.",
       ],
-      liveUrl: "https://dsi-grupo-01-sigri.vercel.app/",
+      liveUrl: "https://sigri.joaquintakara.com/",
       liveLinkKind: "prototype",
       image: {
         src: "/projects/sigri.webp",
