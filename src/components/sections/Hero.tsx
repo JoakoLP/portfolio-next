@@ -117,7 +117,7 @@ export function Hero() {
 
             <Separator
               orientation="vertical"
-              className="mx-1 hidden h-5 self-center sm:block"
+              className="mx-1 hidden h-5 data-vertical:self-center sm:block"
             />
 
             <div className="flex items-center gap-1">

@@ -146,7 +146,7 @@ export function Navbar() {
 
             <Separator
               orientation="vertical"
-              className="mx-1 hidden h-4 self-center sm:block"
+              className="mx-1 hidden h-4 data-vertical:self-center sm:block"
             />
 
             {/* CV download CTA (desktop & tablet) */}
