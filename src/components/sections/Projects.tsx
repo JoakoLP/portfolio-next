@@ -84,14 +84,14 @@ export function Projects() {
           </p>
         </header>
 
-        {/* Featured Top 3 Grid */}
+        {/* Featured Projects Grid */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {featuredProjects.map((project, index) => (
+          {featuredProjects.map((project) => (
             <ProjectCard
               key={project.id}
               project={project}
               copy={copy}
-              featured={index === 0}
+              featured={Boolean(project.wide)}
               onSelect={handleSelectProject}
             />
           ))}
