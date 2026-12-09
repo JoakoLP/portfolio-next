@@ -77,6 +77,11 @@ export interface ProjectsContent {
   livePrototypeLabel: string;
   privateCodebaseLabel: string;
   academicPrototypeLabel: string;
+  moreProjectsHeading: string;
+  moreProjectsSubtitle: string;
+  showMoreAction: string;
+  showLessAction: string;
+  screensCountLabel: string;
   drawer: {
     contextLabel: string;
     roleLabel: string;
@@ -85,6 +90,9 @@ export interface ProjectsContent {
     decisionsHeading: string;
     stackHeading: string;
     openExternalAriaPrefix: string;
+    previousImageAriaLabel: string;
+    nextImageAriaLabel: string;
+    selectImageAriaPrefix: string;
   };
 }
 
@@ -262,6 +270,12 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       livePrototypeLabel: "Prototipo en vivo",
       privateCodebaseLabel: "Código privado",
       academicPrototypeLabel: "Prototipo académico",
+      moreProjectsHeading: "Otros proyectos",
+      moreProjectsSubtitle:
+        "Desarrollos adicionales y trabajos freelance con foco en entrega end-to-end.",
+      showMoreAction: "Ver más proyectos",
+      showLessAction: "Mostrar menos",
+      screensCountLabel: "capturas",
       drawer: {
         contextLabel: "Contexto",
         roleLabel: "Rol",
@@ -270,6 +284,9 @@ export const CONTENT: Record<Locale, LocaleContent> = {
         decisionsHeading: "Decisiones clave",
         stackHeading: "Stack tecnológico",
         openExternalAriaPrefix: "Abrir enlace externo de",
+        previousImageAriaLabel: "Ver captura anterior",
+        nextImageAriaLabel: "Ver captura siguiente",
+        selectImageAriaPrefix: "Ver captura",
       },
     },
     experienceEducation: {
@@ -503,6 +520,12 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       livePrototypeLabel: "Live Prototype",
       privateCodebaseLabel: "Private codebase",
       academicPrototypeLabel: "Academic prototype",
+      moreProjectsHeading: "More projects",
+      moreProjectsSubtitle:
+        "Additional builds and freelance work delivered end-to-end.",
+      showMoreAction: "Show more projects",
+      showLessAction: "Show less",
+      screensCountLabel: "screens",
       drawer: {
         contextLabel: "Context",
         roleLabel: "Role",
@@ -511,6 +534,9 @@ export const CONTENT: Record<Locale, LocaleContent> = {
         decisionsHeading: "Key engineering decisions",
         stackHeading: "Tech stack",
         openExternalAriaPrefix: "Open external link for",
+        previousImageAriaLabel: "View previous screenshot",
+        nextImageAriaLabel: "View next screenshot",
+        selectImageAriaPrefix: "View screenshot",
       },
     },
     experienceEducation: {

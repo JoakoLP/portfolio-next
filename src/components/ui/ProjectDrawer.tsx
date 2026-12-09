@@ -1,10 +1,11 @@
 "use client";
 
+import * as React from "react";
 import Image from "next/image";
-import { ArrowUpRight, Lock } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Lock } from "lucide-react";
 import { cn } from "cn";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import {
   Sheet,
@@ -15,7 +16,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import type { ProjectsContent } from "@/data/content";
-import type { Project } from "@/data/projects";
+import type { Project, ProjectId } from "@/data/projects";
 
 export interface ProjectDrawerProps {
   project: Project | null;
@@ -30,9 +31,35 @@ export function ProjectDrawer({
   open,
   onOpenChange,
 }: ProjectDrawerProps) {
+  const [slideState, setSlideState] = React.useState<{
+    projectId: ProjectId | null;
+    index: number;
+  }>({ projectId: null, index: 0 });
+
   if (!project) {
     return null;
   }
+
+  const images =
+    project.gallery && project.gallery.length > 0
+      ? project.gallery
+      : project.image
+        ? [project.image]
+        : [];
+
+  const activeIndex =
+    slideState.projectId === project.id && slideState.index < images.length
+      ? slideState.index
+      : 0;
+  const activeImage = images[activeIndex];
+  const hasGallery = images.length > 1;
+
+  const setActiveIndex = (nextIndex: number) => {
+    setSlideState({
+      projectId: project.id,
+      index: (nextIndex + images.length) % images.length,
+    });
+  };
 
   const liveLabel =
     project.liveLinkKind === "prototype"
@@ -74,15 +101,84 @@ export function ProjectDrawer({
 
         {/* Scrollable Case Study Content */}
         <div className="flex-1 space-y-6 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6">
-          {project.image && (
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-border/80 bg-muted/25">
-              <Image
-                src={project.image.src}
-                alt={project.image.alt}
-                fill
-                sizes="(max-width: 640px) 100vw, 576px"
-                className="object-cover object-center"
-              />
+          {activeImage && (
+            <div className="space-y-2.5">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-border/80 bg-muted/30">
+                <Image
+                  key={activeImage.src}
+                  src={activeImage.src}
+                  alt={activeImage.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 576px"
+                  className={cn(
+                    "object-center",
+                    hasGallery ? "object-contain" : "object-cover"
+                  )}
+                />
+              </div>
+
+              {hasGallery && (
+                <>
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="min-w-0 truncate text-xs text-muted-foreground">
+                      {activeImage.caption ?? activeImage.alt}
+                    </p>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <span className="font-mono text-[11px] text-muted-foreground">
+                        {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                        {String(images.length).padStart(2, "0")}
+                      </span>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon-xs"
+                        onClick={() => setActiveIndex(activeIndex - 1)}
+                        aria-label={copy.drawer.previousImageAriaLabel}
+                      >
+                        <ChevronLeft className="size-3.5" aria-hidden="true" />
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon-xs"
+                        onClick={() => setActiveIndex(activeIndex + 1)}
+                        aria-label={copy.drawer.nextImageAriaLabel}
+                      >
+                        <ChevronRight className="size-3.5" aria-hidden="true" />
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-2 overflow-x-auto pb-1">
+                    {images.map((item, idx) => {
+                      const isActive = idx === activeIndex;
+                      return (
+                        <button
+                          key={item.src}
+                          type="button"
+                          onClick={() => setActiveIndex(idx)}
+                          aria-label={`${copy.drawer.selectImageAriaPrefix} ${idx + 1}: ${item.caption ?? item.alt}`}
+                          aria-pressed={isActive}
+                          className={cn(
+                            "relative aspect-[16/9] w-20 shrink-0 overflow-hidden rounded-md border bg-muted/30 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                            isActive
+                              ? "border-foreground ring-1 ring-foreground"
+                              : "border-border/80 opacity-70 hover:opacity-100"
+                          )}
+                        >
+                          <Image
+                            src={item.src}
+                            alt=""
+                            fill
+                            sizes="80px"
+                            className="object-cover object-top"
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
             </div>
           )}
 
