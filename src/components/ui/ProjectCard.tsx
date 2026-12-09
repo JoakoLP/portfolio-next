@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Lock } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Images, Lock } from "lucide-react";
 import { cn } from "cn";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -181,6 +181,7 @@ export function ProjectCard({
     project.liveLinkKind === "prototype"
       ? copy.livePrototypeLabel
       : copy.liveSiteLabel;
+  const galleryCount = project.gallery?.length ?? 0;
 
   return (
     <article
@@ -293,11 +294,18 @@ export function ProjectCard({
               <span>{liveLabel}</span>
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
-          ) : (
+          ) : galleryCount > 1 ? (
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+              <Images className="size-3.5" aria-hidden="true" />
+              <span>
+                {galleryCount} {copy.screensCountLabel}
+              </span>
+            </span>
+          ) : !project.isPrivateCodebase ? (
             <span className="font-mono text-[11px] text-muted-foreground">
               {copy.academicPrototypeLabel}
             </span>
-          )}
+          ) : null}
         </div>
       </div>
     </article>
