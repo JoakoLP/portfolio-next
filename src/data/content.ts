@@ -93,6 +93,9 @@ export interface ProjectsContent {
     previousImageAriaLabel: string;
     nextImageAriaLabel: string;
     selectImageAriaPrefix: string;
+    expandImageLabel: string;
+    expandImageAriaLabel: string;
+    closeLightboxAriaLabel: string;
   };
 }
 
@@ -287,6 +290,9 @@ export const CONTENT: Record<Locale, LocaleContent> = {
         previousImageAriaLabel: "Ver captura anterior",
         nextImageAriaLabel: "Ver captura siguiente",
         selectImageAriaPrefix: "Ver captura",
+        expandImageLabel: "Ampliar",
+        expandImageAriaLabel: "Abrir captura en pantalla ampliada",
+        closeLightboxAriaLabel: "Cerrar vista ampliada",
       },
     },
     experienceEducation: {
@@ -537,6 +543,9 @@ export const CONTENT: Record<Locale, LocaleContent> = {
         previousImageAriaLabel: "View previous screenshot",
         nextImageAriaLabel: "View next screenshot",
         selectImageAriaPrefix: "View screenshot",
+        expandImageLabel: "Expand",
+        expandImageAriaLabel: "Open screenshot in enlarged view",
+        closeLightboxAriaLabel: "Close enlarged view",
       },
     },
     experienceEducation: {
