@@ -1,17 +1,20 @@
 import type { Locale } from "@/data/content";
 
-export type ProjectId = "matchlibrary" | "sigri" | "lactar";
+export type ProjectId = "matchlibrary" | "viandas" | "sigri" | "lactar";
 
 export type ProjectLiveLinkKind = "live" | "prototype";
 
 export interface ProjectImage {
   src: string;
   alt: string;
+  caption?: string;
 }
 
 export interface Project {
   id: ProjectId;
   index: string;
+  featured: boolean;
+  wide?: boolean;
   title: string;
   subtitle: string;
   context: string;
@@ -25,10 +28,13 @@ export interface Project {
   liveLinkKind?: ProjectLiveLinkKind;
   isPrivateCodebase?: boolean;
   /**
-   * Optional .webp capture located under /public/projects/ (e.g. "/projects/matchlibrary.webp").
-   * When omitted, ProjectCard and ProjectDrawer render a lightweight architectural preview.
+   * Primary .webp preview located under /public/projects/.
    */
   image?: ProjectImage;
+  /**
+   * Optional curated gallery of .webp captures displayed interactively inside ProjectDrawer.
+   */
+  gallery?: ProjectImage[];
 }
 
 export const PROJECTS: Record<Locale, Project[]> = {
@@ -36,6 +42,8 @@ export const PROJECTS: Record<Locale, Project[]> = {
     {
       id: "matchlibrary",
       index: "01",
+      featured: true,
+      wide: true,
       title: "MatchLibrary",
       subtitle: "Comparador client-side de bibliotecas de Steam y Family Sharing",
       context: "Producto web en producción",
@@ -71,8 +79,88 @@ export const PROJECTS: Record<Locale, Project[]> = {
       },
     },
     {
-      id: "sigri",
+      id: "viandas",
       index: "02",
+      featured: true,
+      title: "Viandas – Plataforma de Pedidos y Panel de Gestión",
+      subtitle: "E-commerce con checkout por WhatsApp y backoffice por roles",
+      context: "Startup · Contrato Freelance (2026)",
+      role: "Full Stack Developer (único desarrollador)",
+      summary:
+        "Plataforma web completa de pedidos online con catálogo por categorías y variantes, carrito persistente, envío estructurado por WhatsApp y panel administrativo con permisos por rol.",
+      overview:
+        "Desarrollada de extremo a extremo como único desarrollador a cargo durante un contrato freelance de 1 mes. Combina una tienda orientada a conversión (catálogo con vista lista/mosaico, selección de variantes y checkout directo a WhatsApp con identificador único de pedido) junto a un panel de administración en tiempo real para gestionar pedidos, productos, categorías, puntos de retiro y accesos por rol.",
+      stack: [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase (PostgreSQL)",
+        "Zustand",
+      ],
+      architecture: [
+        "Frontend y rutas de servidor en Next.js (App Router) con autenticación SSR mediante @supabase/ssr y persistencia relacional en PostgreSQL.",
+        "Estado del carrito, cantidades y selección de variantes gestionado en cliente con Zustand para respuestas instantáneas sin recargas.",
+        "Panel de control con control de acceso por rol (Administrador y Empleado), diferenciando operaciones sobre pedidos, catálogo y configuración global.",
+        "Generación determinística de mensajes estructurados para WhatsApp incluyendo código de pedido, detalle agrupado por categoría, variantes, total y punto de retiro.",
+      ],
+      decisions: [
+        "Se diseñó un checkout directo hacia WhatsApp sincronizado con el registro del pedido en Supabase para adaptarse al flujo operativo real del cliente sin fricción de pasarelas externas.",
+        "Se centralizó la configuración operativa (WhatsApp, puntos de retiro, horarios y correos autorizados por rol) en base de datos para que el negocio pueda autogestionarse sin despliegues.",
+        "Se optimizaron consultas, rendimiento de carga y SEO técnico para la puesta en producción.",
+      ],
+      isPrivateCodebase: true,
+      image: {
+        src: "/projects/viandas/01-landing.webp",
+        alt: "Portada pública de la plataforma Viandas mostrando modalidad de pedidos, pagos y retiros",
+        caption: "Portada pública y modalidad del servicio",
+      },
+      gallery: [
+        {
+          src: "/projects/viandas/01-landing.webp",
+          alt: "Portada pública de la plataforma Viandas mostrando modalidad de pedidos, pagos y retiros",
+          caption: "Portada pública y explicación del servicio",
+        },
+        {
+          src: "/projects/viandas/02-menu.webp",
+          alt: "Catálogo de Viandas organizado por categorías Calientes y Congelados con selector de vista lista y mosaico",
+          caption: "Catálogo por categorías con vista Lista y Mosaico",
+        },
+        {
+          src: "/projects/viandas/03-variants.webp",
+          alt: "Modal de selección de variantes para un menú con múltiples opciones de platos",
+          caption: "Selector de variantes por producto",
+        },
+        {
+          src: "/projects/viandas/04-cart.webp",
+          alt: "Modal de carrito mostrando resumen de productos, variantes seleccionadas, total y botón Pedir por WhatsApp",
+          caption: "Carrito interactivo con Zustand y checkout a WhatsApp",
+        },
+        {
+          src: "/projects/viandas/08-whatsapp.webp",
+          alt: "Mensaje de WhatsApp generado automáticamente con código de pedido, detalle por categoría, total y punto de retiro",
+          caption: "Mensaje estructurado autogenerado para WhatsApp",
+        },
+        {
+          src: "/projects/viandas/05-orders.webp",
+          alt: "Panel administrativo de pedidos con búsqueda global, filtros por estado, detalle de variantes y totales",
+          caption: "Panel Admin — Gestión y búsqueda de pedidos",
+        },
+        {
+          src: "/projects/viandas/06-products.webp",
+          alt: "Panel administrativo de productos agrupados por categoría con cantidad de variantes, estado y acciones ABM",
+          caption: "Panel Admin — ABM de productos, variantes y categorías",
+        },
+        {
+          src: "/projects/viandas/07-config.webp",
+          alt: "Panel de configuración con teléfono de WhatsApp, correos de Administrador y Empleado, y puntos de retiro",
+          caption: "Panel Admin — Roles de acceso y puntos de retiro",
+        },
+      ],
+    },
+    {
+      id: "sigri",
+      index: "03",
+      featured: true,
       title: "SIGRI – Plataforma de Gestión de Riesgo de Inundaciones",
       subtitle: "Dashboard GIS y prototipado integral para monitoreo hídrico",
       context: "Ingeniería en Sistemas de Información · UTN",
@@ -91,7 +179,7 @@ export const PROJECTS: Record<Locale, Project[]> = {
         "Se desacopló la capa de visualización cartográfica de la lógica de presentación de alertas para facilitar el mantenimiento y la incorporación de nuevas fuentes de datos.",
         "Se priorizó la claridad visual y la jerarquía de información en el dashboard para acelerar la lectura operativa durante situaciones de contingencia.",
       ],
-      liveUrl: "https://dsi-grupo-01-sigri.vercel.app/",
+      liveUrl: "https://sigri.joaquintakara.com/",
       liveLinkKind: "prototype",
       image: {
         src: "/projects/sigri.webp",
@@ -100,7 +188,8 @@ export const PROJECTS: Record<Locale, Project[]> = {
     },
     {
       id: "lactar",
-      index: "03",
+      index: "04",
+      featured: false,
       title: "Proyecto LACTAR – Sistema de Gestión",
       subtitle: "Arquitectura frontend y modelado relacional para gestión integral",
       context: "Proyecto académico · UTN",
@@ -134,6 +223,8 @@ export const PROJECTS: Record<Locale, Project[]> = {
     {
       id: "matchlibrary",
       index: "01",
+      featured: true,
+      wide: true,
       title: "MatchLibrary",
       subtitle: "Client-side Steam library comparison & Family Sharing checker",
       context: "Production Web Application",
@@ -169,8 +260,88 @@ export const PROJECTS: Record<Locale, Project[]> = {
       },
     },
     {
-      id: "sigri",
+      id: "viandas",
       index: "02",
+      featured: true,
+      title: "Viandas – Ordering & Management Platform",
+      subtitle: "WhatsApp-checkout storefront & role-based admin backoffice",
+      context: "Startup · Freelance Contract (2026)",
+      role: "Sole Full Stack Developer",
+      summary:
+        "End-to-end online ordering platform featuring categorized menus with product variants, persistent cart, structured WhatsApp checkout, and a role-based admin dashboard.",
+      overview:
+        "Built end-to-end as the sole developer during a 1-month freelance engagement. Combines a conversion-focused public storefront (list/grid views, variant selection, and one-click WhatsApp checkout with unique order IDs) with a real-time backoffice to manage orders, products, categories, pickup points, and role permissions.",
+      stack: [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase (PostgreSQL)",
+        "Zustand",
+      ],
+      architecture: [
+        "Next.js App Router storefront and backoffice with SSR authentication via @supabase/ssr backed by PostgreSQL on Supabase.",
+        "Client-side cart, quantities, and variant selection state managed with Zustand for instant updates without round-trip lag.",
+        "Role-based access control (Admin and Employee views) separating order fulfillment, catalog CRUD, and global business settings.",
+        "Deterministic WhatsApp order payload builder encoding order ID, category-grouped line items, selected variants, total, and pickup schedule.",
+      ],
+      decisions: [
+        "Paired direct WhatsApp checkout with relational order logging in Supabase to match the client's real operational workflow without third-party payment friction.",
+        "Moved operational configuration (WhatsApp contact, pickup points, schedules, and authorized role emails) into PostgreSQL so staff can self-manage without redeployments.",
+        "Optimized asset loading, responsive UX, and technical SEO for production launch.",
+      ],
+      isPrivateCodebase: true,
+      image: {
+        src: "/projects/viandas/01-landing.webp",
+        alt: "Viandas public storefront landing page explaining ordering workflow, payment, and pickup",
+        caption: "Public storefront & service workflow",
+      },
+      gallery: [
+        {
+          src: "/projects/viandas/01-landing.webp",
+          alt: "Viandas public storefront landing page explaining ordering workflow, payment, and pickup",
+          caption: "Public storefront & service overview",
+        },
+        {
+          src: "/projects/viandas/02-menu.webp",
+          alt: "Viandas categorized menu showing Hot and Frozen sections with list and grid view toggles",
+          caption: "Categorized menu with List & Grid toggles",
+        },
+        {
+          src: "/projects/viandas/03-variants.webp",
+          alt: "Product variant selection modal listing multiple meal options",
+          caption: "Multi-option product variant picker",
+        },
+        {
+          src: "/projects/viandas/04-cart.webp",
+          alt: "Shopping cart modal displaying selected meal variants, quantities, total, and WhatsApp order button",
+          caption: "Zustand-powered cart & WhatsApp checkout",
+        },
+        {
+          src: "/projects/viandas/08-whatsapp.webp",
+          alt: "Auto-generated structured WhatsApp order message showing order ID, category breakdown, total, and pickup point",
+          caption: "Auto-generated structured WhatsApp order",
+        },
+        {
+          src: "/projects/viandas/05-orders.webp",
+          alt: "Admin orders dashboard with full-text search, status filters, variant breakdowns, and totals",
+          caption: "Admin Panel — Orders management & filtering",
+        },
+        {
+          src: "/projects/viandas/06-products.webp",
+          alt: "Admin products table grouped by category with variant counts, active status, and CRUD controls",
+          caption: "Admin Panel — Products, variants & categories CRUD",
+        },
+        {
+          src: "/projects/viandas/07-config.webp",
+          alt: "Admin settings screen for WhatsApp number, Admin/Employee role emails, and pickup locations",
+          caption: "Admin Panel — Role access & pickup locations",
+        },
+      ],
+    },
+    {
+      id: "sigri",
+      index: "03",
+      featured: true,
       title: "SIGRI – Flood Risk Management Platform",
       subtitle: "GIS interactive dashboard & full-cycle prototyping",
       context: "Information Systems Engineering · UTN",
@@ -189,7 +360,7 @@ export const PROJECTS: Record<Locale, Project[]> = {
         "Separated map rendering primitives from alert presentation logic to simplify maintenance and support future data layers.",
         "Prioritized information hierarchy and visual clarity so operators can interpret risk indicators rapidly under pressure.",
       ],
-      liveUrl: "https://dsi-grupo-01-sigri.vercel.app/",
+      liveUrl: "https://sigri.joaquintakara.com/",
       liveLinkKind: "prototype",
       image: {
         src: "/projects/sigri.webp",
@@ -198,7 +369,8 @@ export const PROJECTS: Record<Locale, Project[]> = {
     },
     {
       id: "lactar",
-      index: "03",
+      index: "04",
+      featured: false,
       title: "LACTAR Project – Management System",
       subtitle: "Frontend architecture & relational modeling for core operations",
       context: "Academic Engineering Project · UTN",

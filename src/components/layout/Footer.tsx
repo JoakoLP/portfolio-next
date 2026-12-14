@@ -38,7 +38,7 @@ export function Footer() {
   const { footer } = content;
 
   return (
-    <footer className="w-full border-t border-border/80 bg-background">
+    <footer className="w-full border-t border-border/80 bg-surface-alt">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-10 sm:px-6">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex flex-col gap-2">

@@ -42,7 +42,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="w-full border-b border-border/80"
+      className="w-full border-b border-border/80 bg-background"
     >
       <div className="mx-auto w-full max-w-5xl px-4 pt-12 pb-12 sm:px-6 sm:pt-20 sm:pb-18 lg:pt-24 lg:pb-20">
         {/* Availability status */}
@@ -117,7 +117,7 @@ export function Hero() {
 
             <Separator
               orientation="vertical"
-              className="mx-1 hidden h-5 self-center sm:block"
+              className="mx-1 hidden h-5 data-vertical:self-center sm:block"
             />
 
             <div className="flex items-center gap-1">
